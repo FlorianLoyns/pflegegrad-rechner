@@ -676,13 +676,13 @@ button { font: inherit; color: inherit; }
   <div class="note-card">
     <div class="note-icon">i</div>
     <div class="note-body">
-      <strong>Haftungshinweis — Lehr-Tool, kein Begutachtungs-Ersatz.</strong> Das tatsächliche Ergebnis einer Begutachtung durch den Medizinischen Dienst (MD) oder MEDICPROOF kann abweichen — Modul 5 ist hier in vereinfachter Lehr-Form abgebildet. Pflegegeld-Beträge nach § 37 SGB XI, Stand 2025. Das Tool ersetzt keine professionelle Pflegeberatung. Für die Richtigkeit von Eingaben und Ergebnissen wird keine Haftung übernommen.
+      <strong>Haftungshinweis — Lehr-Tool, kein Begutachtungs-Ersatz.</strong> Das tatsächliche Ergebnis einer Begutachtung durch den Medizinischen Dienst (MD) oder MEDICPROOF kann abweichen — Modul 5 ist hier in vereinfachter Lehr-Form abgebildet. Pflegegeld-Beträge nach § 37 SGB XI, gültig seit 1.&nbsp;1.&nbsp;2025, unverändert 2026. Das Tool ersetzt keine professionelle Pflegeberatung. Für die Richtigkeit von Eingaben und Ergebnissen wird keine Haftung übernommen.
     </div>
   </div>
 
   <!-- Footer -->
   <div class="footer">
-    <a href="https://florianloyns.com/Impressum/">Impressum</a>
+    <a href="https://florianloyns.com/Impressum/">Impressum &amp; Datenschutz</a>
   </div>
 
 </div>
@@ -1164,7 +1164,7 @@ if ('serviceWorker' in navigator) {
     return { num: 5, text: 'schwerste Beeinträchtigung mit besonderen Anforderungen' };
   }
 
-  // Pflegegeld nach SGB XI § 37 (Stand 2025, Erhöhung durch Pflegekompetenzgesetz)
+  // Pflegegeld nach SGB XI § 37 (gültig seit 1.1.2025, unverändert 2026; nächste Anpassung 1.1.2028)
   const PFLEGEGELD = { 1: 0, 2: 347, 3: 599, 4: 800, 5: 990 };
   function pflegegeldText(num) {
     if (typeof num !== 'number') return '';
