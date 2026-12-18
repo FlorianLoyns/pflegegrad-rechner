@@ -3,13 +3,13 @@
 **Pflegegrad nach NBA berechnen — interaktives Lerntool für die Pflegeausbildung, basierend auf Anlage 1 zu § 15 SGB XI**
 
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE) [![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-blue.svg)](LICENSE-CONTENT.md)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.github.io/pflegegrad-rechner/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.com/pflegegrad-rechner/)
 ![Keine Abhängigkeiten](https://img.shields.io/badge/Abh%C3%A4ngigkeiten-keine-brightgreen)
 ![PWA](https://img.shields.io/badge/PWA-offline--f%C3%A4hig-teal)
 
 Eine browser-basierte App für Pflege-Auszubildende: Sechs NBA-Module bewerten, Pflegegrad live mitsehen. Keine Anmeldung, keine Datenübertragung, läuft offline auch nach „Zum Homescreen hinzufügen".
 
-**[Jetzt rechnen](https://florianloyns.github.io/pflegegrad-rechner/)**
+**[Jetzt rechnen](https://florianloyns.com/pflegegrad-rechner/)**
 
 ## Was die App rechnet
 
