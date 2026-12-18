@@ -919,13 +919,13 @@ if ('serviceWorker' in navigator) {
 
   const SCALE_VORHANDEN = [
     { value: 0, label: 'vorhanden',
-      desc: 'Die Fähigkeit ist vollständig oder weitgehend vorhanden — keine oder nur geringfügige Beeinträchtigung.' },
+      desc: 'Die Fähigkeit ist vollständig oder weitgehend vorhanden – keine oder nur geringfügige Beeinträchtigung.' },
     { value: 1, label: 'größtenteils vorhanden',
-      desc: 'Die Fähigkeit ist größtenteils vorhanden — die Person zeigt sie in den meisten Situationen.' },
+      desc: 'Die Fähigkeit ist größtenteils vorhanden – die Person zeigt sie in den meisten Situationen.' },
     { value: 2, label: 'in geringem Maße vorhanden',
-      desc: 'Die Fähigkeit ist nur in geringem Maße vorhanden — die Person zeigt sie selten oder nur in einfachen Situationen.' },
+      desc: 'Die Fähigkeit ist nur in geringem Maße vorhanden – die Person zeigt sie selten oder nur in einfachen Situationen.' },
     { value: 3, label: 'nicht vorhanden',
-      desc: 'Die Fähigkeit ist nicht vorhanden — die Person zeigt sie nicht oder nicht erkennbar.' }
+      desc: 'Die Fähigkeit ist nicht vorhanden – die Person zeigt sie nicht oder nicht erkennbar.' }
   ];
 
   const SCALE_HAEUFIGKEIT_M3 = [
@@ -950,7 +950,7 @@ if ('serviceWorker' in navigator) {
       desc: 'Die Maßnahme ist täglich oder mehrmals täglich erforderlich.' }
   ];
 
-  // Sonderskala für Modul 4, Kriterium 4.13 (Sondenernährung) — nur drei Stufen
+  // Sonderskala für Modul 4, Kriterium 4.13 (Sondenernährung) – nur drei Stufen
   const SCALE_SONDE = [
     { value: 0, label: 'entfällt',
       desc: 'Sondenernährung oder parenterale Ernährung ist nicht erforderlich.' },
@@ -984,7 +984,7 @@ if ('serviceWorker' in navigator) {
 
     2: {
       id: 2, name: 'Kognitive und kommunikative Fähigkeiten',
-      desc: 'Erkennen, Orientieren, Verstehen, Entscheiden und sprachliche Mitteilungsfähigkeit — die geistigen Grundfunktionen für den Alltag.',
+      desc: 'Erkennen, Orientieren, Verstehen, Entscheiden und sprachliche Mitteilungsfähigkeit – die geistigen Grundfunktionen für den Alltag.',
       weight: '15 % am Gesamtergebnis (Modul 2 oder 3, der höhere Wert zählt)',
       maxRaw: 33, maxWeighted: 15,
       scale: SCALE_VORHANDEN,
@@ -992,7 +992,7 @@ if ('serviceWorker' in navigator) {
         { id: '2.1', name: 'Erkennen von Personen aus dem näheren Umfeld',
           text: 'Wiedererkennen vertrauter Personen wie Familie, Pflegepersonal oder Mitbewohner der Einrichtung.' },
         { id: '2.2', name: 'Örtliche Orientierung',
-          text: 'Orientierung in der eigenen Wohnung, im Haus oder in vertrauter Umgebung — sich Räume und Wege merken.' },
+          text: 'Orientierung in der eigenen Wohnung, im Haus oder in vertrauter Umgebung – sich Räume und Wege merken.' },
         { id: '2.3', name: 'Zeitliche Orientierung',
           text: 'Orientierung in Bezug auf Tageszeit, Wochentag, Jahreszeit oder Jahr.' },
         { id: '2.4', name: 'Erinnern an wesentliche Ereignisse oder Beobachtungen',
@@ -1045,15 +1045,15 @@ if ('serviceWorker' in navigator) {
         { id: '3.11', name: 'Antriebslosigkeit bei depressiver Stimmungslage',
           text: 'Niedergeschlagenheit, Antriebslosigkeit oder Hoffnungslosigkeit, die zur Vernachlässigung des Alltags führen.' },
         { id: '3.12', name: 'Sozial inadäquate Verhaltensweisen',
-          text: 'Verhalten, das gegen soziale Konventionen verstößt — etwa Distanzlosigkeit oder unangemessene Bekleidung in der Öffentlichkeit.' },
+          text: 'Verhalten, das gegen soziale Konventionen verstößt – etwa Distanzlosigkeit oder unangemessene Bekleidung in der Öffentlichkeit.' },
         { id: '3.13', name: 'Sonstige inadäquate Handlungen',
-          text: 'Andere Handlungen, die im jeweiligen Kontext unpassend sind — etwa Verstecken oder Sammeln von Dingen.' }
+          text: 'Andere Handlungen, die im jeweiligen Kontext unpassend sind – etwa Verstecken oder Sammeln von Dingen.' }
       ],
     },
 
     4: {
       id: 4, name: 'Selbstversorgung',
-      desc: 'Selbständigkeit bei der Körperpflege, beim An- und Auskleiden, bei der Ernährung und beim Toilettengang — der gewichtigste Bereich der Begutachtung.',
+      desc: 'Selbständigkeit bei der Körperpflege, beim An- und Auskleiden, bei der Ernährung und beim Toilettengang – der gewichtigste Bereich der Begutachtung.',
       weight: '40 % am Gesamtergebnis',
       maxRaw: 54, maxWeighted: 40,
       scale: SCALE_SELBSTAENDIG,
@@ -1061,7 +1061,7 @@ if ('serviceWorker' in navigator) {
         { id: '4.1', name: 'Waschen des vorderen Oberkörpers',
           text: 'Waschen, Abtrocknen und Pflegen des Bereichs Brust, Bauch, Arme und Hände.' },
         { id: '4.2', name: 'Körperpflege im Bereich des Kopfes',
-          text: 'Kämmen, Zahnpflege, Reinigung von Zahnprothesen, Rasieren — die Pflege im Kopfbereich.' },
+          text: 'Kämmen, Zahnpflege, Reinigung von Zahnprothesen, Rasieren – die Pflege im Kopfbereich.' },
         { id: '4.3', name: 'Waschen des Intimbereichs',
           text: 'Waschen und Pflegen des Genital- und Analbereichs, einschließlich Abtrocknen.' },
         { id: '4.4', name: 'Duschen oder Baden, Haarwäsche',
@@ -1071,15 +1071,15 @@ if ('serviceWorker' in navigator) {
         { id: '4.6', name: 'An- und Auskleiden des Unterkörpers',
           text: 'Anziehen und Ablegen von Unterwäsche, Hosen, Strümpfen, Schuhen.' },
         { id: '4.7', name: 'Mundgerechtes Zubereiten der Nahrung, Eingießen',
-          text: 'Speisen klein schneiden, Brote streichen, Getränke eingießen — die Vorbereitung am Tisch zur Selbstversorgung.' },
+          text: 'Speisen klein schneiden, Brote streichen, Getränke eingießen – die Vorbereitung am Tisch zur Selbstversorgung.' },
         { id: '4.8', name: 'Essen',
-          text: 'Aufnehmen der bereitgestellten, mundgerechten Nahrung — mit Besteck, Löffel oder Hand zum Mund führen. Dieses Kriterium zählt dreifach (0/3/6/9).',
+          text: 'Aufnehmen der bereitgestellten, mundgerechten Nahrung – mit Besteck, Löffel oder Hand zum Mund führen. Dieses Kriterium zählt dreifach (0/3/6/9).',
           points: [0, 3, 6, 9] },
         { id: '4.9', name: 'Trinken',
           text: 'Aufnehmen von Getränken aus Tasse, Glas oder Trinkhilfe. Dieses Kriterium zählt zweifach (0/2/4/6).',
           points: [0, 2, 4, 6] },
         { id: '4.10', name: 'Benutzen einer Toilette oder eines Toilettenstuhls',
-          text: 'Aufsuchen, Hinsetzen, Reinigung und Wiederaufstehen — der Toilettengang als Gesamtablauf. Dieses Kriterium zählt zweifach (0/2/4/6).',
+          text: 'Aufsuchen, Hinsetzen, Reinigung und Wiederaufstehen – der Toilettengang als Gesamtablauf. Dieses Kriterium zählt zweifach (0/2/4/6).',
           points: [0, 2, 4, 6] },
         { id: '4.11', name: 'Bewältigen der Folgen einer Harninkontinenz',
           text: 'Umgang mit Inkontinenz-Hilfsmitteln, Wechseln von Vorlagen, Versorgung eines Dauerkatheters oder Urostomas. Die Punkte zählen nur, wenn die Person überwiegend oder vollständig inkontinent ist oder eine künstliche Ableitung hat.' },
@@ -1094,7 +1094,7 @@ if ('serviceWorker' in navigator) {
 
     5: {
       id: 5, name: 'Bewältigung krankheits- und therapiebedingter Anforderungen',
-      desc: 'Selbständige Durchführung medizinischer und therapeutischer Maßnahmen — von Medikamenten und Wundversorgung bis zu Arztbesuchen und Diät.',
+      desc: 'Selbständige Durchführung medizinischer und therapeutischer Maßnahmen – von Medikamenten und Wundversorgung bis zu Arztbesuchen und Diät.',
       weight: '20 % am Gesamtergebnis',
       maxRaw: 48, maxWeighted: 20,
       scale: SCALE_HAEUFIGKEIT_M5,
@@ -1110,7 +1110,7 @@ if ('serviceWorker' in navigator) {
         { id: '5.5', name: 'Einreibungen, Kälte- und Wärmeanwendungen',
           text: 'Selbständige Anwendung verordneter äußerlicher Maßnahmen wie Salben, Wickel, Kühlpacks.' },
         { id: '5.6', name: 'Messung und Deutung von Körperzuständen',
-          text: 'Selbständige Messung von Vitalparametern wie Blutdruck, Blutzucker, Gewicht — und richtige Interpretation der Werte.' },
+          text: 'Selbständige Messung von Vitalparametern wie Blutdruck, Blutzucker, Gewicht – und richtige Interpretation der Werte.' },
         { id: '5.7', name: 'Körpernahe Hilfsmittel',
           text: 'Anlegen, Tragen und Pflege von Hilfsmitteln wie Hörgerät, Brille, Prothesen, Bandagen, Kompressionsstrümpfen.' },
         { id: '5.8', name: 'Verbandwechsel und Wundversorgung',
@@ -1122,7 +1122,7 @@ if ('serviceWorker' in navigator) {
         { id: '5.11', name: 'Therapiemaßnahmen in häuslicher Umgebung',
           text: 'Selbständige Durchführung verordneter Therapien zu Hause, etwa Atemübungen, Heimdialyse, krankengymnastische Übungen.' },
         { id: '5.12', name: 'Zeit- und technikintensive Maßnahmen zu Hause',
-          text: 'Komplexe Maßnahmen wie Heim-Beatmung oder Heim-Dialyse — zeitlich und technisch besonders aufwendig.' },
+          text: 'Komplexe Maßnahmen wie Heim-Beatmung oder Heim-Dialyse – zeitlich und technisch besonders aufwendig.' },
         { id: '5.13', name: 'Arztbesuche',
           text: 'Wahrnehmung von Arztterminen einschließlich Organisation, Wegeplanung und Begleitung.' },
         { id: '5.14', name: 'Besuche anderer medizinischer Einrichtungen',
@@ -1146,11 +1146,11 @@ if ('serviceWorker' in navigator) {
         { id: '6.2', name: 'Ruhen und Schlafen',
           text: 'Selbständig in den Schlaf finden, durchschlafen und tagsüber Ruhephasen einplanen.' },
         { id: '6.3', name: 'Sich beschäftigen',
-          text: 'Selbständig sinnvolle Beschäftigungen wählen und durchführen — Hobbys, Lesen, Spiele, Spaziergänge.' },
+          text: 'Selbständig sinnvolle Beschäftigungen wählen und durchführen – Hobbys, Lesen, Spiele, Spaziergänge.' },
         { id: '6.4', name: 'Vornehmen von in die Zukunft gerichteten Planungen',
-          text: 'Vorausplanen — etwa Termine vereinbaren, Einkäufe planen, Verabredungen treffen.' },
+          text: 'Vorausplanen – etwa Termine vereinbaren, Einkäufe planen, Verabredungen treffen.' },
         { id: '6.5', name: 'Interaktion mit Personen im direkten Kontakt',
-          text: 'Selbständig in Kontakt treten, ein Gespräch führen, auf andere reagieren — im häuslichen oder pflegerischen Umfeld.' },
+          text: 'Selbständig in Kontakt treten, ein Gespräch führen, auf andere reagieren – im häuslichen oder pflegerischen Umfeld.' },
         { id: '6.6', name: 'Kontaktpflege zu Personen außerhalb des direkten Umfelds',
           text: 'Kontakt zu entfernten Familienangehörigen, Freunden oder Bekannten halten, etwa per Telefon, Brief oder Besuch.' }
       ],
