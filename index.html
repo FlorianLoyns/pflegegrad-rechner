@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0d7377">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pflegegrad-Rechner">
 <title>Pflegegrad-Rechner: Module und Punkte nach NBA berechnen</title>
-<meta name="description" content="Pflegegrad nach NBA berechnen — interaktives Lerntool für die Pflegeausbildung, basierend auf Anlage 1 zu § 15 SGB XI.">
+<meta name="description" content="Pflegegrad-Rechner zum Üben: alle sechs Module des Begutachtungsinstruments, Punkte und Schwellenwerte nach § 15 SGB XI. Mit den neuen Grenzen ab 2027.">
 <link rel="manifest" href="manifest.json">
 <link rel="canonical" href="https://florianloyns.com/pflegegrad-rechner/">
 <meta name="robots" content="index,follow">
@@ -20,8 +20,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://florianloyns.com/pflegegrad-rechner/">
 <meta property="og:title" content="Pflegegrad-Rechner">
-<meta property="og:description" content="Pflegegrad nach NBA berechnen — interaktives Lerntool für die Pflegeausbildung, basierend auf Anlage 1 zu § 15 SGB XI.">
-<meta property="og:image" content="https://florianloyns.com/pflegegrad-rechner/og-image.png">
+<meta property="og:description" content="Pflegegrad-Rechner zum Üben: alle sechs Module des Begutachtungsinstruments, Punkte und Schwellenwerte nach § 15 SGB XI. Mit den neuen Grenzen ab 2027.">
+<meta property="og:image" content="https://florianloyns.com/pflegegrad-rechner/og-image-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -593,6 +593,76 @@ button { font: inherit; color: inherit; }
   color: white;
 }
 .dialog-btn:active { opacity: .8; }
+
+/* ===== Überarbeitung: Kopf, Rechtsstand, Lesbarkeit, Ergebnis-Leiste ===== */
+:root { --muted: #566565; }
+@media (prefers-color-scheme: dark) { html:not(.light) { --muted: #93a3a2; } }
+html.dark { --muted: #93a3a2; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; }
+.topbar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.topbar-icon { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+.topbar-title h1 { margin: 0; font-size: 22px; color: var(--ink); letter-spacing: -.015em; line-height: 1.1; }
+.topbar-title p { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.3; }
+.topbar-actions { display: flex; gap: 6px; flex: none; }
+.icon-btn { width: 44px; height: 44px; }
+.law { display: flex; flex-direction: column; gap: 6px; }
+.law-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg2); border-radius: 12px; padding: 4px; }
+.law-tab { min-height: 44px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; font-weight: 600; color: var(--body); cursor: pointer; }
+.law-tab.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 0 1px var(--border); }
+.law-note { margin: 0; padding: 0 4px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.mod-tab { min-height: 44px; color: var(--body); }
+.mod-tab small { font-size: 12px; opacity: 1; }
+.mod-tab.active small { opacity: 1; }
+.mod-head .mod-num { font-size: 12px; color: var(--teal-dark); }
+html.dark .mod-head .mod-num, html.dark .crit-num { color: #5fc9c4; }
+@media (prefers-color-scheme: dark) { html:not(.light) .mod-head .mod-num, html:not(.light) .crit-num { color: #5fc9c4; } }
+.mod-head .mod-weight { font-size: 12px; border-radius: 6px; padding: 3px 8px; color: var(--ink); background: var(--bg2); }
+.crit-num { font-size: 12px; color: var(--teal-dark); }
+.crit-btn { min-height: 56px; }
+.crit-btn .crit-lbl { font-size: 12px; color: var(--body); line-height: 1.2; }
+.crit-desc { font-size: 13px; }
+.pg-breakdown-mod { font-size: 12px; color: rgba(255,255,255,.9); }
+.pg-breakdown-item.dropped { opacity: .6; }
+.pg-note { font-size: 13px; color: rgba(255,255,255,.92); }
+.pg-pflegegeld, .pg-points, .pg-grade-text { color: rgba(255,255,255,.95); }
+.result-note { font-size: 13px; }
+.footer { font-size: 12px; }
+.footer a { display: inline-block; padding: 15px 8px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+details.explainer { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+details.explainer summary { min-height: 48px; padding: 12px 16px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.explainer summary::-webkit-details-marker { display: none; }
+details.explainer summary .chev { font-size: 22px; color: var(--muted); transition: transform .2s; font-weight: 300; line-height: 1; }
+details.explainer[open] summary .chev { transform: rotate(45deg); }
+details.explainer .explainer-body { padding: 14px 16px 16px; font-size: 14px; line-height: 1.6; color: var(--body); border-top: 1px solid var(--border); }
+details.explainer .explainer-body p { margin: 0 0 8px; }
+details.explainer .explainer-body p:last-child { margin-bottom: 0; }
+details.explainer .explainer-body strong { color: var(--ink); font-weight: 600; }
+.info h2 { margin: 0 0 8px; font-size: 16px; color: var(--ink); letter-spacing: -.01em; line-height: 1.3; }
+.info p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; }
+.info p:last-child { margin-bottom: 0; }
+.info-table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.info-table th, .info-table td { text-align: left; vertical-align: top; padding: 8px 6px 8px 0; border-bottom: 1px solid var(--border); font-weight: 400; color: var(--body); }
+.info-table thead th { font-size: 12px; font-weight: 600; color: var(--muted); }
+.info-table tbody th { font-weight: 600; color: var(--ink); }
+.info-table tbody tr:last-child th, .info-table tbody tr:last-child td { border-bottom: 0; }
+.info .info-note { font-size: 13px; color: var(--muted); }
+.pg-bar { display: none; }
+@media (max-width: 640px) {
+  .app { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .pg-bar { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 14px; background: var(--teal-dark); color: #fff; box-shadow: 0 8px 22px rgba(0,0,0,.25); cursor: pointer; text-align: left; transition: opacity .2s, transform .2s; }
+  .pg-bar.hide { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  .pg-bar-main { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .pg-bar-main strong { font-size: 20px; font-weight: 800; margin-left: 2px; }
+  .pg-bar-pts { font-size: 13px; flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+  .pg-bar-go { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+}
+@media (max-width: 359px) { .pg-bar-label { display: none; } .pg-bar-main strong::before { content: "PG "; font-size: 14px; font-weight: 600; } }
+@media (prefers-reduced-motion: reduce) { .result-progress-fill, .pg-bar { transition: none; } }
+.info-table td span { white-space: nowrap; }
+.topbar-title h1 { white-space: nowrap; }
+@media (max-width: 420px) { .topbar-title h1 { font-size: 19px; } .topbar-brand { gap: 10px; } }
+@media (max-width: 345px) { .topbar-title h1 { font-size: 17px; } .topbar-icon { width: 38px; height: 38px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -603,7 +673,7 @@ button { font: inherit; color: inherit; }
  ],
  "name": "Pflegegrad-Rechner",
  "headline": "Pflegegrad-Rechner: Module und Punkte nach NBA berechnen",
- "description": "Pflegegrad nach NBA berechnen — interaktives Lerntool für die Pflegeausbildung, basierend auf Anlage 1 zu § 15 SGB XI.",
+ "description": "Pflegegrad-Rechner zum Üben: alle sechs Module des Begutachtungsinstruments, Punkte und Schwellenwerte nach § 15 SGB XI. Mit den neuen Grenzen ab 2027.",
  "url": "https://florianloyns.com/pflegegrad-rechner/",
  "inLanguage": "de",
  "applicationCategory": "EducationalApplication",
@@ -636,29 +706,40 @@ button { font: inherit; color: inherit; }
   "url": "https://florianloyns.com/"
  },
  "learningResourceType": "Interaktive Übung",
- "image": "https://florianloyns.com/pflegegrad-rechner/og-image.png"
+ "image": "https://florianloyns.com/pflegegrad-rechner/og-image-2.png"
 }
 </script>
 </head>
 <body>
 <div class="app">
 
-  <!-- Intro -->
-  <div style="padding-top: 24px; position: relative;">
-    <h1 style="margin:0; padding-right: 100px; font-size:22px; color:var(--ink); letter-spacing:-.015em; line-height:1.1;">Pflegegrad-Rechner</h1>
-    <p style="margin:5px 0 0; padding-right: 100px; font-size:13px; color:var(--muted); line-height:1.3;">NBA nach Anlage 1 zu § 15 SGB XI</p>
-    <button class="icon-btn" id="reset-btn" aria-label="Alle Bewertungen zurücksetzen" title="Alle Bewertungen zurücksetzen" style="position: absolute; top: 24px; right: 48px;">
+  <!-- Kopf -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <img class="topbar-icon" src="icon.svg" alt="" width="44" height="44">
+      <div class="topbar-title">
+        <h1>Pflegegrad-Rechner</h1>
+        <p>Begutachtung nach § 15 SGB XI</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="reset-btn" aria-label="Alle Bewertungen zurücksetzen" title="Alle Bewertungen zurücksetzen">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-7"/><path d="M3 4v5h5"/></svg>
     </button>
-    <button class="icon-btn" id="theme-btn" aria-label="Farbschema umschalten" style="position: absolute; top: 24px; right: 0;">
+      <button class="icon-btn" id="theme-btn" aria-label="Farbschema umschalten">
       <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
+    </div>
   </div>
 
-  <!-- Was ist das? -->
-  <div class="learn-card">
-    Das <strong>Neue Begutachtungsassessment (NBA)</strong> ist seit 2017 die gesetzliche Grundlage zur Feststellung des Pflegegrads. Sechs Module bewerten den Grad der Selbständigkeit im Alltag. Aus den Modul-Punkten werden gewichtete Punkte berechnet — von Pflegegrad 1 (geringe Beeinträchtigung) bis Pflegegrad 5 (schwerste Beeinträchtigung). <strong>Besonderheit:</strong> Aus Modul 2 und Modul 3 zählt nur der höhere Wert.
+  <!-- Rechtsstand -->
+  <div class="law">
+    <div class="law-tabs" role="group" aria-label="Rechtsstand">
+      <button type="button" class="law-tab" data-law="2027" aria-pressed="true">Antrag ab 2027</button>
+      <button type="button" class="law-tab" data-law="2026" aria-pressed="false">Antrag bis 2026</button>
+    </div>
+    <p class="law-note" id="law-note"></p>
   </div>
 
   <!-- Modul-Auswahl -->
@@ -702,11 +783,11 @@ button { font: inherit; color: inherit; }
   </div>
 
   <!-- Gesamt-Pflegegrad -->
-  <div class="result-card pg-card">
+  <div class="result-card pg-card" id="pg-card">
     <div class="pg-grade-row">
       <div>
         <div class="pg-grade-text">Pflegegrad</div>
-        <div class="pg-grade-num empty" id="pg-num">—</div>
+        <div class="pg-grade-num empty" id="pg-num">–</div>
         <div class="pg-pflegegeld" id="pg-money" hidden></div>
       </div>
       <div style="text-align:right;">
@@ -715,14 +796,50 @@ button { font: inherit; color: inherit; }
       </div>
     </div>
     <div class="pg-breakdown" id="pg-breakdown"></div>
-    <div class="pg-note" id="pg-note">Pflegegrad ergibt sich aus der Summe aller gewichteten Modul-Punkte. Aus Modul 2 und 3 zählt nur der höhere.</div>
+    <div class="pg-note" id="pg-note"></div>
   </div>
+
+  <!-- Erklärung -->
+  <details class="explainer">
+    <summary>Wie wird der Pflegegrad berechnet? <span class="chev" aria-hidden="true">+</span></summary>
+    <div class="explainer-body">
+      <p>Die Begutachtung prüft in sechs Modulen, wie selbständig eine Person im Alltag ist. In jedem Modul werden Einzelpunkte vergeben. Die Summe der Einzelpunkte wird nach Anlage 2 zu § 15 SGB XI in gewichtete Punkte umgerechnet.</p>
+      <p>Die gewichteten Punkte aller Module ergeben zusammen höchstens 100 Gesamtpunkte. <strong>Aus Modul 2 und Modul 3 zählt nur der höhere Wert.</strong></p>
+      <p>Die Module zählen unterschiedlich stark: Mobilität 10 %, Modul 2 oder 3 zusammen 15 %, Selbstversorgung 40 %, krankheitsbedingte Anforderungen 20 %, Alltagsleben 15 %.</p>
+    </div>
+  </details>
+
+  <!-- Punkte und Pflegegrade -->
+  <section class="card info" aria-labelledby="info-title">
+    <h2 id="info-title">Pflegegrad-Punkte: Tabelle bis 2026 und ab 2027</h2>
+    <p>Ab wie vielen Punkten gibt es welchen Pflegegrad? Für Anträge ab dem 1. Januar 2027 gelten höhere Schwellenwerte für die Pflegegrade 1 bis 3.</p>
+    <table class="info-table">
+      <thead><tr><th scope="col">Pflegegrad</th><th scope="col">Antrag bis 2026</th><th scope="col">Antrag ab 2027</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>ab 12,5 Punkten</td><td>ab 15 Punkten</td></tr>
+        <tr><th scope="row">2</th><td>ab 27 Punkten</td><td>ab 30 Punkten</td></tr>
+        <tr><th scope="row">3</th><td>ab 47,5 Punkten</td><td>ab 50 Punkten</td></tr>
+        <tr><th scope="row">4</th><td>ab 70 Punkten</td><td>ab 70 Punkten</td></tr>
+        <tr><th scope="row">5</th><td>ab 90 Punkten</td><td>ab 90 Punkten</td></tr>
+      </tbody>
+    </table>
+    <p>Auch die Umrechnung der Einzelpunkte ändert sich in drei Modulen:</p>
+    <table class="info-table">
+      <thead><tr><th scope="col">Einzelpunkte je Stufe</th><th scope="col">bis 2026</th><th scope="col">ab 2027</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Modul 1 Mobilität</th><td><span>0–1</span> · <span>2–3</span> · <span>4–5</span> · <span>6–9</span> · <span>10–15</span></td><td><span>0–1</span> · <span>2–3</span> · <span>4–6</span> · <span>7–9</span> · <span>10–15</span></td></tr>
+        <tr><th scope="row">Modul 4 Selbstversorgung</th><td><span>0–2</span> · <span>3–7</span> · <span>8–18</span> · <span>19–36</span> · <span>37–54</span></td><td><span>0–3</span> · <span>4–9</span> · <span>10–24</span> · <span>25–39</span> · <span>40–54</span></td></tr>
+        <tr><th scope="row">Modul 6 Alltagsleben</th><td><span>0</span> · <span>1–3</span> · <span>4–6</span> · <span>7–11</span> · <span>12–18</span></td><td><span>0–1</span> · <span>2–3</span> · <span>4–6</span> · <span>7–11</span> · <span>12–18</span></td></tr>
+      </tbody>
+    </table>
+    <p class="info-note">Entscheidend ist das Datum des Antrags. Wer schon einen Pflegegrad hat, behält ihn bis zu einer neuen Begutachtung. Quelle: Pflegeneuordnungsgesetz, vom Bundestag am 11.12.2026 beschlossen, vom Bundesrat am 18.12.2026 gebilligt (Bundesrats-Drucksache 727/26). Die Verkündung im Bundesgesetzblatt stand am 18.12.2026 noch aus.</p>
+  </section>
 
   <!-- Praxis-Hinweis -->
   <div class="note-card">
     <div class="note-icon">i</div>
     <div class="note-body">
-      <strong>Haftungshinweis — Lehr-Tool, kein Begutachtungs-Ersatz.</strong> Das tatsächliche Ergebnis einer Begutachtung durch den Medizinischen Dienst (MD) oder MEDICPROOF kann abweichen — Modul 5 ist hier in vereinfachter Lehr-Form abgebildet. Pflegegeld-Beträge nach § 37 SGB XI, gültig seit 1.&nbsp;1.&nbsp;2025, unverändert 2026. Das Tool ersetzt keine professionelle Pflegeberatung. Für die Richtigkeit von Eingaben und Ergebnissen wird keine Haftung übernommen.
+      <strong>Zum Lernen, kein Ersatz für die Begutachtung.</strong> Das Ergebnis des Medizinischen Dienstes oder von MEDICPROOF kann abweichen. Modul 5 ist hier vereinfacht: In der echten Begutachtung wird die Häufigkeit jeder Maßnahme pro Tag, Woche und Monat erfasst und umgerechnet. Einzelpunkte nach Anlage 1, Umrechnung nach Anlage 2 zu § 15 SGB XI. Pflegegeld nach § 37 SGB XI: 2026 und 2027 gleich, ab 1.&nbsp;1.&nbsp;2028 je 9&nbsp;€ mehr.
     </div>
   </div>
 
@@ -730,10 +847,17 @@ button { font: inherit; color: inherit; }
   <div class="footer">
     <a href="https://florianloyns.com/">Weitere Werkzeuge</a>
     &nbsp;·&nbsp;
-    <a href="https://florianloyns.com/Impressum/">Impressum &amp; Datenschutz</a>
+    <a href="https://florianloyns.com/Impressum/">Impressum</a>
   </div>
 
 </div>
+
+<!-- Ergebnis bleibt auf dem Handy sichtbar -->
+<button type="button" class="pg-bar" id="pg-bar" aria-label="Zum Ergebnis springen">
+  <span class="pg-bar-main"><span class="pg-bar-label">Pflegegrad</span> <strong id="pg-bar-num">–</strong></span>
+  <span class="pg-bar-pts"><span id="pg-bar-total">0,0</span> von 100 Punkten</span>
+  <span class="pg-bar-go">Ergebnis <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+</button>
 
 <!-- Custom Confirm Dialog -->
 <div class="dialog-overlay" id="dialog-overlay">
@@ -785,9 +909,9 @@ if ('serviceWorker' in navigator) {
   const SCALE_SELBSTAENDIG = [
     { value: 0, label: 'selbständig',
       desc: 'Die Person kann die Aktivität ohne fremde Hilfe durchführen. Erschwernis durch Hilfsmittel zählt nicht als Hilfebedarf, solange die Person selbständig damit umgehen kann.' },
-    { value: 1, label: 'überw. selbst.',
+    { value: 1, label: 'überwiegend selbständig',
       desc: 'Die Person kann die Aktivität in der Regel selbst durchführen, jedoch ist Aufforderung, geringe Unterstützung oder ständige Anwesenheit aus Sicherheitsgründen erforderlich.' },
-    { value: 2, label: 'überw. unselbst.',
+    { value: 2, label: 'überwiegend unselbständig',
       desc: 'Die Person kann sich an der Aktivität beteiligen, aber nur einen geringen Teil selbst durchführen. Eine andere Person muss den größten Anteil übernehmen.' },
     { value: 3, label: 'unselbständig',
       desc: 'Die Person kann die Aktivität nicht oder nur in sehr geringem Maße selbst durchführen. Sie muss vollständig oder fast vollständig übernommen werden.' }
@@ -796,21 +920,21 @@ if ('serviceWorker' in navigator) {
   const SCALE_VORHANDEN = [
     { value: 0, label: 'vorhanden',
       desc: 'Die Fähigkeit ist vollständig oder weitgehend vorhanden — keine oder nur geringfügige Beeinträchtigung.' },
-    { value: 1, label: 'größtenteils',
+    { value: 1, label: 'größtenteils vorhanden',
       desc: 'Die Fähigkeit ist größtenteils vorhanden — die Person zeigt sie in den meisten Situationen.' },
-    { value: 2, label: 'geringfügig',
+    { value: 2, label: 'in geringem Maße vorhanden',
       desc: 'Die Fähigkeit ist nur in geringem Maße vorhanden — die Person zeigt sie selten oder nur in einfachen Situationen.' },
-    { value: 3, label: 'nicht',
+    { value: 3, label: 'nicht vorhanden',
       desc: 'Die Fähigkeit ist nicht vorhanden — die Person zeigt sie nicht oder nicht erkennbar.' }
   ];
 
   const SCALE_HAEUFIGKEIT_M3 = [
-    { value: 0, label: 'nie/selten',
-      desc: 'Das Verhalten tritt nie oder seltener als einmal pro Woche auf.' },
-    { value: 1, label: 'wöchentlich',
-      desc: 'Das Verhalten tritt mindestens einmal pro Woche bis maximal mehrmals pro Woche auf.' },
-    { value: 2, label: 'mehrf./Woche',
-      desc: 'Das Verhalten tritt mehrfach pro Woche, aber nicht täglich auf.' },
+    { value: 0, label: 'nie oder sehr selten',
+      desc: 'Das Verhalten tritt nie oder nur sehr selten auf.' },
+    { value: 1, label: 'selten',
+      desc: 'Das Verhalten tritt ein- bis dreimal innerhalb von zwei Wochen auf.' },
+    { value: 2, label: 'häufig',
+      desc: 'Das Verhalten tritt zweimal bis mehrmals wöchentlich auf, aber nicht täglich.' },
     { value: 3, label: 'täglich',
       desc: 'Das Verhalten tritt täglich auf.' }
   ];
@@ -831,16 +955,16 @@ if ('serviceWorker' in navigator) {
     { value: 0, label: 'entfällt',
       desc: 'Sondenernährung oder parenterale Ernährung ist nicht erforderlich.' },
     { value: 1, label: 'teilweise',
-      desc: 'Die Person erhält Sondennahrung oder parenterale Ernährung zusätzlich zur oralen Nahrungsaufnahme.' },
-    { value: 2, label: 'ausschließlich',
-      desc: 'Die Person erhält ihre Nahrung ausschließlich oder weit überwiegend über Sonde oder parenteral.' }
+      desc: 'Die Person erhält Sondennahrung oder parenterale Ernährung zusätzlich zur Nahrung über den Mund. Dafür sieht Anlage 1 zu § 15 SGB XI 6 Punkte vor.' },
+    { value: 2, label: 'vollständig',
+      desc: 'Die Person wird ausschließlich oder nahezu ausschließlich über Sonde oder parenteral ernährt. Dafür sieht Anlage 1 zu § 15 SGB XI 3 Punkte vor.' }
   ];
 
   // ===== Module-Daten (Anlage 1 zu § 15 SGB XI) =====
   const MODULES = {
     1: {
       id: 1, name: 'Mobilität',
-      desc: 'Selbständigkeit bei Bewegungs- und Lageveränderungen — vom Drehen im Bett bis zum Treppensteigen.',
+      desc: 'Selbständigkeit bei Bewegungs- und Lageveränderungen, vom Drehen im Bett bis zum Treppensteigen.',
       weight: '10 % am Gesamtergebnis',
       maxRaw: 15, maxWeighted: 10,
       scale: SCALE_SELBSTAENDIG,
@@ -856,13 +980,6 @@ if ('serviceWorker' in navigator) {
         { id: '1.5', name: 'Treppensteigen',
           text: 'Überwinden von Treppen zwischen zwei Etagen in aufrechter Position.' }
       ],
-      lookup: function(s) {
-        if (s === 0) return 0;
-        if (s <= 3) return 2.5;
-        if (s <= 6) return 5;
-        if (s <= 9) return 7.5;
-        return 10;
-      }
     },
 
     2: {
@@ -895,21 +1012,15 @@ if ('serviceWorker' in navigator) {
         { id: '2.11', name: 'Beteiligung an einem Gespräch',
           text: 'Aktiv an einem Gespräch teilnehmen, eigene Beiträge liefern, dem Gegenüber folgen.' }
       ],
-      lookup: function(s) {
-        if (s <= 1) return 0;
-        if (s <= 5) return 3.75;
-        if (s <= 10) return 7.5;
-        if (s <= 16) return 11.25;
-        return 15;
-      }
     },
 
     3: {
       id: 3, name: 'Verhaltensweisen und psychische Problemlagen',
-      desc: 'Auffälligkeiten im Verhalten und seelische Belastungen — werden nach Häufigkeit ihres Auftretens bewertet.',
+      desc: 'Auffälligkeiten im Verhalten und seelische Belastungen. Bewertet wird, wie häufig sie auftreten: 0, 1, 3 oder 5 Punkte.',
       weight: '15 % am Gesamtergebnis (Modul 2 oder 3, der höhere Wert zählt)',
-      maxRaw: 39, maxWeighted: 15,
+      maxRaw: 65, maxWeighted: 15,
       scale: SCALE_HAEUFIGKEIT_M3,
+      points: [0, 1, 3, 5],
       criteria: [
         { id: '3.1', name: 'Motorisch geprägte Verhaltensauffälligkeiten',
           text: 'Ziel- oder ruheloses Umhergehen, Hin- und Herlaufen, körperliche Unruhe.' },
@@ -938,13 +1049,6 @@ if ('serviceWorker' in navigator) {
         { id: '3.13', name: 'Sonstige inadäquate Handlungen',
           text: 'Andere Handlungen, die im jeweiligen Kontext unpassend sind — etwa Verstecken oder Sammeln von Dingen.' }
       ],
-      lookup: function(s) {
-        if (s === 0) return 0;
-        if (s <= 2) return 3.75;
-        if (s <= 4) return 7.5;
-        if (s <= 6) return 11.25;
-        return 15;
-      }
     },
 
     4: {
@@ -978,21 +1082,14 @@ if ('serviceWorker' in navigator) {
           text: 'Aufsuchen, Hinsetzen, Reinigung und Wiederaufstehen — der Toilettengang als Gesamtablauf. Dieses Kriterium zählt zweifach (0/2/4/6).',
           points: [0, 2, 4, 6] },
         { id: '4.11', name: 'Bewältigen der Folgen einer Harninkontinenz',
-          text: 'Umgang mit Inkontinenz-Hilfsmitteln, Wechseln von Vorlagen, Versorgung eines Dauerkatheters oder Urostomas.' },
+          text: 'Umgang mit Inkontinenz-Hilfsmitteln, Wechseln von Vorlagen, Versorgung eines Dauerkatheters oder Urostomas. Die Punkte zählen nur, wenn die Person überwiegend oder vollständig inkontinent ist oder eine künstliche Ableitung hat.' },
         { id: '4.12', name: 'Bewältigen der Folgen einer Stuhlinkontinenz',
-          text: 'Umgang mit Inkontinenz-Hilfsmitteln, Versorgung eines künstlichen Darmausgangs (Stoma).' },
+          text: 'Umgang mit Inkontinenz-Hilfsmitteln, Versorgung eines künstlichen Darmausgangs (Stoma). Die Punkte zählen nur, wenn die Person überwiegend oder vollständig inkontinent ist oder ein Stoma hat.' },
         { id: '4.13', name: 'Ernährung parenteral oder über Sonde',
-          text: 'Sondenernährung oder parenterale Ernährung — Sonderskala mit drei Stufen (0/3/6).',
+          text: 'Sondenernährung oder parenterale Ernährung. Eigene Skala mit drei Stufen: entfällt 0, teilweise 6, vollständig 3 Punkte.',
           scale: SCALE_SONDE,
-          points: [0, 3, 6] }
+          points: [0, 6, 3] }
       ],
-      lookup: function(s) {
-        if (s <= 2) return 0;
-        if (s <= 7) return 10;
-        if (s <= 18) return 20;
-        if (s <= 36) return 30;
-        return 40;
-      }
     },
 
     5: {
@@ -1035,13 +1132,6 @@ if ('serviceWorker' in navigator) {
         { id: '5.16', name: 'Einhalten einer Diät oder Verhaltensvorschrift',
           text: 'Selbständiges Einhalten einer ärztlich verordneten Diät oder anderer dauerhafter Verhaltensregeln (z. B. Trinkmengenbegrenzung).' }
       ],
-      lookup: function(s) {
-        if (s === 0) return 0;
-        if (s === 1) return 5;
-        if (s <= 3) return 10;
-        if (s <= 5) return 15;
-        return 20;
-      }
     },
 
     6: {
@@ -1064,15 +1154,33 @@ if ('serviceWorker' in navigator) {
         { id: '6.6', name: 'Kontaktpflege zu Personen außerhalb des direkten Umfelds',
           text: 'Kontakt zu entfernten Familienangehörigen, Freunden oder Bekannten halten, etwa per Telefon, Brief oder Besuch.' }
       ],
-      lookup: function(s) {
-        if (s === 0) return 0;
-        if (s <= 3) return 3.75;
-        if (s <= 6) return 7.5;
-        if (s <= 11) return 11.25;
-        return 15;
-      }
     }
   };
+
+  // ===== Rechtsstand =====
+  // Obergrenzen der Einzelpunkte für die Stufen 0 bis 3 (Anlage 2 zu § 15 SGB XI), darüber Stufe 4.
+  // 2026: geltende Fassung. 2027: Pflegeneuordnungsgesetz (BR-Drs. 727/26), für Anträge ab 1.1.2027.
+  const LAWS = {
+    '2026': { bands: { 1: [1, 3, 5, 9], 2: [1, 5, 10, 16], 3: [0, 2, 4, 6], 4: [2, 7, 18, 36], 5: [0, 1, 3, 5], 6: [0, 3, 6, 11] },
+              grades: [12.5, 27, 47.5, 70, 90],
+              note: 'Gerechnet wird nach dem Recht für Anträge bis 31.12.2026: Pflegegrad 1 ab 12,5 Punkten.' },
+    '2027': { bands: { 1: [1, 3, 6, 9], 2: [1, 5, 10, 16], 3: [0, 2, 4, 6], 4: [3, 9, 24, 39], 5: [0, 1, 3, 5], 6: [1, 3, 6, 11] },
+              grades: [15, 30, 50, 70, 90],
+              note: 'Gerechnet wird nach dem Recht für Anträge ab 1.1.2027: Pflegegrad 1 ab 15 Punkten.' }
+  };
+  let law = '2027';
+  try { const l = localStorage.getItem('pg-law'); if (LAWS[l]) law = l; } catch(e){}
+  function lookup(modId, s) {
+    const b = LAWS[law].bands[modId];
+    let level = 4;
+    for (let i = 0; i < 4; i++) { if (s <= b[i]) { level = i; break; } }
+    return MODULES[modId].maxWeighted / 4 * level;
+  }
+  function bandText(modId) {
+    const b = LAWS[law].bands[modId], max = MODULES[modId].maxRaw;
+    const lo = [0, b[0] + 1, b[1] + 1, b[2] + 1, b[3] + 1], hi = [b[0], b[1], b[2], b[3], max];
+    return lo.map((l, i) => (l === hi[i] ? String(l) : l + '–' + hi[i]) + ' → ' + String(MODULES[modId].maxWeighted / 4 * i).replace('.', ',')).join(' · ');
+  }
 
   // ===== State =====
   let activeMod = 1;
@@ -1139,7 +1247,7 @@ if ('serviceWorker' in navigator) {
       wrap.className = 'crit';
       const sel = selections[c.id];
       const cScale = c.scale || mod.scale;
-      const cPoints = c.points || cScale.map((s, i) => i);
+      const cPoints = c.points || (c.scale ? null : mod.points) || cScale.map((s, i) => i);
       wrap.innerHTML = `
         <div class="crit-head">
           <span class="crit-num">${c.id}</span>
@@ -1192,32 +1300,33 @@ if ('serviceWorker' in navigator) {
       const sel = selections[c.id];
       if (sel < 0) return a;
       const cScale = c.scale || mod.scale;
-      const cPoints = c.points || cScale.map((s, i) => i);
+      const cPoints = c.points || (c.scale ? null : mod.points) || cScale.map((s, i) => i);
       return a + (cPoints[sel] || 0);
     }, 0);
   }
   function modWeighted(modId) {
-    return MODULES[modId].lookup(modSum(modId));
+    return lookup(modId, modSum(modId));
   }
   function modAnswered(modId) {
     return MODULES[modId].criteria.filter(c => selections[c.id] >= 0).length;
   }
 
   function pflegegrad(total) {
-    if (total < 12.5) return { num: '—', text: 'kein Pflegegrad' };
-    if (total < 27)   return { num: 1, text: 'geringe Beeinträchtigung' };
-    if (total < 47.5) return { num: 2, text: 'erhebliche Beeinträchtigung' };
-    if (total < 70)   return { num: 3, text: 'schwere Beeinträchtigung' };
-    if (total < 90)   return { num: 4, text: 'schwerste Beeinträchtigung' };
-    return { num: 5, text: 'schwerste Beeinträchtigung mit besonderen Anforderungen' };
+    const g = LAWS[law].grades;
+    if (total < g[0]) return { num: '–', text: 'kein Pflegegrad' };
+    if (total < g[1]) return { num: 1, text: 'geringe Beeinträchtigungen' };
+    if (total < g[2]) return { num: 2, text: 'erhebliche Beeinträchtigungen' };
+    if (total < g[3]) return { num: 3, text: 'schwere Beeinträchtigungen' };
+    if (total < g[4]) return { num: 4, text: 'schwerste Beeinträchtigungen' };
+    return { num: 5, text: 'schwerste Beeinträchtigungen mit besonderen Anforderungen an die pflegerische Versorgung' };
   }
 
-  // Pflegegeld nach SGB XI § 37 (gültig seit 1.1.2025, unverändert 2026; nächste Anpassung 1.1.2028)
+  // Pflegegeld nach § 37 SGB XI (seit 1.1.2025, unverändert 2026 und 2027; ab 1.1.2028 je 9 € mehr)
   const PFLEGEGELD = { 1: 0, 2: 347, 3: 599, 4: 800, 5: 990 };
   function pflegegeldText(num) {
     if (typeof num !== 'number') return '';
-    if (num === 1) return 'kein Pflegegeld · 131 €/Monat Entlastungsbetrag';
-    return '<strong>' + PFLEGEGELD[num] + ' €/Monat</strong> Pflegegeld bei häuslicher Pflege';
+    if (num === 1) return law === '2026' ? 'kein Pflegegeld · Entlastungsbetrag 131 € im Monat' : 'kein Pflegegeld';
+    return '<strong>' + PFLEGEGELD[num] + ' € im Monat</strong> Pflegegeld bei häuslicher Pflege';
   }
 
   function updateResult() {
@@ -1235,13 +1344,13 @@ if ('serviceWorker' in navigator) {
 
     let note = '';
     if (answered === 0) {
-      note = 'Wähle für jedes Kriterium den Grad der Selbständigkeit. Höhere Punkte bedeuten geringere Selbständigkeit.';
+      note = 'Wähle bei jedem Kriterium eine Stufe. Mehr Punkte bedeuten weniger Selbständigkeit.';
     } else if (answered < total) {
-      note = `${answered} von ${total} Kriterien bewertet — die Modul-Punkte werden vollständig, sobald alle Kriterien ausgewählt sind.`;
+      note = `${answered} von ${total} Kriterien bewertet.`;
     } else {
-      note = `Alle ${total} Kriterien bewertet. Modul ${mod.id} trägt mit max. ${mod.maxWeighted} gewichteten Punkten zum Gesamtergebnis bei.`;
+      note = `Alle ${total} Kriterien bewertet.`;
     }
-    $('mod-note').textContent = note;
+    $('mod-note').textContent = note + ' Umrechnung der Einzelpunkte: ' + bandText(activeMod) + '.';
 
     // ===== Gesamt-Pflegegrad =====
     const w1 = modWeighted(1);
@@ -1257,7 +1366,9 @@ if ('serviceWorker' in navigator) {
     const pg = pflegegrad(totalWeighted);
     const pgEl = $('pg-num');
     pgEl.textContent = pg.num;
-    pgEl.classList.toggle('empty', pg.num === '—');
+    pgEl.classList.toggle('empty', pg.num === '–');
+    $('pg-bar-num').textContent = pg.num;
+    $('pg-bar-total').textContent = totalWeighted.toFixed(1).replace('.', ',');
 
     // Pflegegeld-Anzeige
     const moneyEl = $('pg-money');
@@ -1292,13 +1403,13 @@ if ('serviceWorker' in navigator) {
     const totalCriteria = Object.values(MODULES).reduce((a, m) => a + m.criteria.length, 0);
     let pgNote;
     if (totalAnswered === 0) {
-      pgNote = `Pflegegrad ergibt sich aus der Summe aller gewichteten Modul-Punkte. Aus Modul 2 und 3 zählt nur der höhere — die durchgestrichene Karte unten zeigt das.`;
+      pgNote = 'Der Pflegegrad ergibt sich aus der Summe der gewichteten Punkte. Aus Modul 2 und 3 zählt nur der höhere Wert.';
     } else if (totalAnswered < totalCriteria) {
-      pgNote = `${totalAnswered} von ${totalCriteria} Kriterien bewertet. Alle Module ausfüllen, um den Pflegegrad realistisch zu ermitteln.`;
+      pgNote = `${totalAnswered} von ${totalCriteria} Kriterien bewertet. Erst wenn alle Module ausgefüllt sind, stimmt der Pflegegrad.`;
     } else {
-      pgNote = `Alle ${totalCriteria} Kriterien bewertet → ${pg.text}.`;
+      pgNote = `Alle ${totalCriteria} Kriterien bewertet: ${pg.text}.`;
     }
-    $('pg-note').textContent = pgNote;
+    $('pg-note').textContent = pgNote + ' ' + LAWS[law].note;
   }
 
   // ===== Reset (Custom Dialog) =====
@@ -1367,6 +1478,35 @@ if ('serviceWorker' in navigator) {
     const active = $('mod-tabs').querySelector('.mod-tab.active');
     if (active) active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
   }, { passive: true });
+
+  // ===== Rechtsstand umschalten =====
+  function syncLaw() {
+    document.querySelectorAll('.law-tab').forEach(b => {
+      const on = b.dataset.law === law;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('law-note').textContent = law === '2027'
+      ? 'Neue Schwellenwerte und neue Umrechnung in Modul 1, 4 und 6.'
+      : 'Bisheriges Recht für Anträge bis 31.12.2026.';
+  }
+  document.querySelectorAll('.law-tab').forEach(b => b.addEventListener('click', () => {
+    law = b.dataset.law;
+    try { localStorage.setItem('pg-law', law); } catch(e){}
+    syncLaw();
+    updateResult();
+  }));
+  syncLaw();
+
+  // ===== Ergebnis-Leiste =====
+  $('pg-bar').addEventListener('click', () => {
+    $('pg-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      $('pg-bar').classList.toggle('hide', es[0].isIntersecting);
+    }, { threshold: 0.35 }).observe($('pg-card'));
+  }
 
   // Init
   renderTabs();

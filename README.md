@@ -1,6 +1,6 @@
 # Pflegegrad-Rechner
 
-**Pflegegrad nach NBA berechnen — interaktives Lerntool für die Pflegeausbildung, basierend auf Anlage 1 zu § 15 SGB XI**
+**Pflegegrad berechnen und verstehen: Lernwerkzeug für die Pflegeausbildung nach § 15 SGB XI, mit dem Recht bis 2026 und ab 2027**
 
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE) [![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-blue.svg)](LICENSE-CONTENT.md)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.com/pflegegrad-rechner/)
@@ -18,11 +18,23 @@ Sechs Module nach dem Neuen Begutachtungsassessment (NBA), Stand SGB XI Anlage 1
 - **Modul 1 Mobilität** — 5 Kriterien · 10 % Gewichtung
 - **Modul 2 Kognitive und kommunikative Fähigkeiten** — 11 Kriterien · 15 % (Modul 2 oder 3, höherer Wert zählt)
 - **Modul 3 Verhaltensweisen und psychische Problemlagen** — 13 Kriterien · 15 % (siehe oben)
-- **Modul 4 Selbstversorgung** — 13 Kriterien · 40 % · mit Sondergewichtungen (Essen 3-fach, Trinken/Toilette 2-fach, Sondenernährung Sonderskala)
+- **Modul 4 Selbstversorgung** — 13 Kriterien · 40 % · mit eigenen Punktwerten für Essen, Trinken, Toilettengang und Sondenernährung
 - **Modul 5 Bewältigung krankheits- und therapiebedingter Anforderungen** — 16 Kriterien · 20 % (vereinfachte Lehr-Form)
 - **Modul 6 Gestaltung des Alltagslebens und sozialer Kontakte** — 6 Kriterien · 15 %
 
-Aus den gewichteten Modul-Punkten ergibt sich der Pflegegrad: 12,5 → PG 1, 27 → PG 2, 47,5 → PG 3, 70 → PG 4, 90 → PG 5. Zusätzlich wird das **Pflegegeld nach § 37 SGB XI** (Stand 2025) je Pflegegrad ausgewiesen.
+Aus den gewichteten Punkten ergibt sich der Pflegegrad. Die App rechnet wahlweise nach zwei Rechtsständen:
+
+| Pflegegrad | Antrag bis 31.12.2026 | Antrag ab 1.1.2027 |
+|---|---|---|
+| 1 | ab 12,5 Punkten | ab 15 Punkten |
+| 2 | ab 27 Punkten | ab 30 Punkten |
+| 3 | ab 47,5 Punkten | ab 50 Punkten |
+| 4 | ab 70 Punkten | ab 70 Punkten |
+| 5 | ab 90 Punkten | ab 90 Punkten |
+
+Ab 2027 ändert sich außerdem die Umrechnung der Einzelpunkte in Modul 1, 4 und 6 (Anlage 2 zu § 15 SGB XI). Grundlage ist das Pflegeneuordnungsgesetz, vom Bundestag am 11.12.2026 beschlossen und vom Bundesrat am 18.12.2026 gebilligt (Bundesrats-Drucksache 727/26).
+
+Modul 3 wird mit 0, 1, 3 und 5 Punkten je Kriterium bewertet, die Sondenernährung mit 0, 6 und 3 Punkten, wie es Anlage 1 vorsieht. Zusätzlich zeigt die App das **Pflegegeld nach § 37 SGB XI** je Pflegegrad (2026 und 2027 gleich).
 
 ## Didaktischer Aufbau
 
