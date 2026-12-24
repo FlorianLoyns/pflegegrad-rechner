@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pflegegrad-v7';
+const CACHE_NAME = 'pflegegrad-v8';
 const ASSETS = [
   './',
   './index.html',
